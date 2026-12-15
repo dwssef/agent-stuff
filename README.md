@@ -1,12 +1,8 @@
 # Agent Stuff
 
-可复用的 agent skills 集合，当前包含适用于 Codex 工作流的九个 skill：
+可复用的 agent skills 集合，当前包含适用于 Codex 工作流的五个 skill：
 
-- `orchestrate`：跨项目协调 Codex 子代理，控制范围、生命周期、验证和失败边界。
 - `commit`：创建简洁、规范的 Conventional Commits 提交。
-- `session-health`：只读分析当前 Codex session 的健康度与上下文压力。
-- `session-performance`：只读分析 Codex session 的性能、延迟、吞吐与近期趋势。
-- `read-codex-sessions`：按明确的 session UUID 读取本地 Codex 会话问答。
 - `github-weekly-summary`：先发现近期参与仓库，再逐分支查询过去 7 天的 GitHub 提交，按项目简洁总结工作成果。
 - `compare-models`：通过 Artificial Analysis 比较模型价格、能力指数与任务成本。
 - `video-frame-overview`：为本地或 SSH 远程视频生成带时间戳的抽帧总览图。
@@ -32,7 +28,7 @@ python3 scripts/link_skills.py github-weekly-summary --dry-run
 
 # 安装单个或多个 skill
 python3 scripts/link_skills.py github-weekly-summary
-python3 scripts/link_skills.py commit read-codex-sessions
+python3 scripts/link_skills.py commit compare-models
 
 # 需要全部 skill 时，显式选择 --all
 python3 scripts/link_skills.py --all --dry-run
@@ -67,7 +63,7 @@ npx -y skills add . --skill commit
 
 ```bash
 npx -y skills add . \
-  --skill orchestrate commit session-health session-performance read-codex-sessions github-weekly-summary compare-models video-frame-overview select-design
+  --skill commit github-weekly-summary compare-models video-frame-overview select-design
 ```
 
 添加 `-g` 可以安装到用户级目录：
@@ -88,14 +84,14 @@ npx -y skills add https://github.com/dwssef/agent-stuff.git --skill commit
 
 ```bash
 npx -y skills add https://github.com/dwssef/agent-stuff.git \
-  --skill orchestrate commit session-health session-performance read-codex-sessions github-weekly-summary compare-models video-frame-overview select-design
+  --skill commit github-weekly-summary compare-models video-frame-overview select-design
 ```
 
 只安装给 Codex 使用：
 
 ```bash
 npx -y skills add https://github.com/dwssef/agent-stuff.git \
-  --skill orchestrate \
+  --skill compare-models \
   --agent codex \
   --yes
 ```
@@ -104,7 +100,7 @@ npx -y skills add https://github.com/dwssef/agent-stuff.git \
 
 ```bash
 npx -y skills add https://github.com/dwssef/agent-stuff.git \
-  --skill orchestrate \
+  --skill compare-models \
   --agent codex \
   --global \
   --yes
@@ -113,7 +109,7 @@ npx -y skills add https://github.com/dwssef/agent-stuff.git \
 也可以用 `owner/repo` 简写，并重复 `--skill` 指定多个 skill：
 
 ```bash
-npx -y skills@latest add dwssef/agent-stuff --skill commit --skill orchestrate
+npx -y skills@latest add dwssef/agent-stuff --skill commit --skill compare-models
 ```
 
 ## 更新
@@ -121,19 +117,19 @@ npx -y skills@latest add dwssef/agent-stuff --skill commit --skill orchestrate
 更新已安装的 skill 到最新版本：
 
 ```bash
-npx -y skills@latest update commit orchestrate
+npx -y skills@latest update commit compare-models
 ```
 
 只更新全局安装的 skill，在命令末尾加 `-g`：
 
 ```bash
-npx -y skills@latest update commit orchestrate -g
+npx -y skills@latest update commit compare-models -g
 ```
 
 只更新当前项目下的 skill，可加 `-p`：
 
 ```bash
-npx -y skills@latest update commit orchestrate -p
+npx -y skills@latest update commit compare-models -p
 ```
 
 ## 开发约定

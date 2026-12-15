@@ -1,4 +1,0 @@
-interface:
-  display_name: "Agent Orchestration"
-  short_description: "Parallelize only when it shortens the critical path"
-  default_prompt: "Use $orchestrate to decide whether collaboration will shorten the critical path; stay single-agent unless independent, non-overlapping work justifies delegation."
