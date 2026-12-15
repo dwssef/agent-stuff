@@ -1,12 +1,17 @@
 # Agent Stuff
 
-可复用的 agent skills 集合，当前包含适用于 Codex 工作流的五个 skill：
+可复用的 agent skills 集合，当前包含适用于 Codex 工作流的六个 skill：
 
 - `commit`：创建简洁、规范的 Conventional Commits 提交。
 - `github-weekly-summary`：先发现近期参与仓库，再逐分支查询过去 7 天的 GitHub 提交，按项目简洁总结工作成果。
 - `compare-models`：通过 Artificial Analysis 比较模型价格、能力指数与任务成本。
 - `video-frame-overview`：为本地或 SSH 远程视频生成带时间戳的抽帧总览图。
 - `select-design`：结合项目代码对比设计规范，预览入围方案，确认后生成项目专属的 `DESIGN.md`。
+- [`first-principles`](skills/first-principles/SKILL.md)：先判断需求是否值得做。能删就说明理由并结束，否则从事实与硬约束推导最简方案。
+
+使用 `$first-principles` 显式调用，也可以输入 `/first-principles` 作为文本提示，或直接询问需求是否必要。例如：
+
+> 我们每天只同步一次数据，现有定时任务能按时完成。还有必要单独建一个同步服务吗？
 
 ## 查看可用 skill
 
@@ -63,7 +68,7 @@ npx -y skills add . --skill commit
 
 ```bash
 npx -y skills add . \
-  --skill commit github-weekly-summary compare-models video-frame-overview select-design
+  --skill commit github-weekly-summary compare-models video-frame-overview select-design first-principles
 ```
 
 添加 `-g` 可以安装到用户级目录：
@@ -84,7 +89,7 @@ npx -y skills add https://github.com/dwssef/agent-stuff.git --skill commit
 
 ```bash
 npx -y skills add https://github.com/dwssef/agent-stuff.git \
-  --skill commit github-weekly-summary compare-models video-frame-overview select-design
+  --skill commit github-weekly-summary compare-models video-frame-overview select-design first-principles
 ```
 
 只安装给 Codex 使用：
