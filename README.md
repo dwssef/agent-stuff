@@ -9,7 +9,15 @@
 - `select-design`：结合项目代码对比设计规范，预览入围方案，确认后生成项目专属的 `DESIGN.md`。
 - [`first-principles`](skills/first-principles/SKILL.md)：先判断需求是否值得做。能删就说明理由并结束，否则从事实与硬约束推导最简方案。
 
-使用 `$first-principles` 显式调用，也可以输入 `/first-principles` 作为文本提示，或直接询问需求是否必要。例如：
+优先使用 `$first-principles` 显式调用；`/first-principles` 只是文本提示，客户端不保证将其识别为原生命令。自然语言触发取决于 Skill 描述是否对模型可见。在已测的 Codex CLI `0.178.0-alpha.5` 中，默认隐藏 Skill 描述，隐式请求可能无法加载 Skill；仅在当前调用中显示描述可执行：
+
+```bash
+codex exec --disable omit_skill_descriptions '$first-principles 我们需要 Redis 吗？'
+```
+
+该选项对本次调用中的全部 Skill 生效，会增加技能目录的上下文开销；其他客户端或版本的默认行为需另行确认。
+
+也可以直接询问需求是否必要，例如：
 
 > 我们每天只同步一次数据，现有定时任务能按时完成。还有必要单独建一个同步服务吗？
 
